@@ -1,5 +1,4 @@
 
-
 def load_default_data():
     return[
     {
@@ -28,30 +27,26 @@ def load_default_data():
     }
 ]
 
-
 def print_info():
     print("--------------------------------------------------------------------------")
-    print("1. Parodyti augintiniu sarasa")
-    print("2. Prideti augintini")
-    print("3. Redaguoti augintiniu sarasa")
-    print("4. Istrinti augintini")
-    print("5. Uzdaryti")
+    print("1. Parodyti augintinių sąrašą")
+    print("2. Pridėti augintinį")
+    print("3. Redaguoti augintinių sąrašą")
+    print("4. Ištrinti augintinį")
+    print("5. Uždaryti")
     print("-----------------------------Pasirinkite:---------------------------------")
-
-
 
 def print_pets(my_pets):
     for pet in my_pets:
-        print(f'{pet['id']}. Augintinio vardas {pet['name']}. Rusis: {pet['species']}. Gimimo metai: {pet['birth_year']}')
-
+        print(f'{pet['id']}. Augintinio vardas: {pet['name']}. Rūšis: {pet['species']}. Gimimo metai: {pet['birth_year']}')
 
 def create_pet(my_pets,id_counter):
-    print('Augintinio pridejimas:')
-    print("Iveskite augintinio varda")
+    print('Augintinio pridėjimas:')
+    print("Įveskite augintinio vardą")
     name = input()
-    print("Iveskite augintinio rusi")
+    print("Įveskite augintinio rūšį")
     species = input()
-    print('Iveskite augintinio gimimo metus')
+    print('Įveskite augintinio gimimo metus')
     birth_year = input()
     id_counter += 1
     pet = {
@@ -64,25 +59,25 @@ def create_pet(my_pets,id_counter):
     return id_counter
 
 def edit_pet(my_pets):
-    print('Redaguoti augintiniu sarasa')
-    print("Iveskite id augintinio, kuri norite redaguoti")
+    print('Redaguoti augintinių sąrašą')
+    print("Iveskite augintinio id, kurį norite redaguoti")
     edit_id = input()
     for pet in my_pets:
         if edit_id == str(pet['id']):
-            print(f'{pet['id']}. Augintinio vardas {pet['name']}. Rusis: {pet['species']}. Gimimo metai: {pet['birth_year']}')
-            print("Iveskite augintinio varda")
+            print(f'{pet['id']}. Augintinio vardas: {pet['name']}. Rūšis: {pet['species']}. Gimimo metai: {pet['birth_year']}')
+            print("Įveskite augintinio vardą")
             pet['name'] = input()
-            print("Iveskite augintinio rusi")
+            print("Įveskite augintinio rūšį")
             pet['species'] = input()
-            print('Iveskite augintinio gimimo metus')
+            print('Įveskite augintinio gimimo metus')
             pet['birth_year'] = input()
             break
 
 def delete_pet(my_pets):
-    print('Istrinti augintini')
-                print("Iveskite augintinio id, kuri norite istrinti")
-                del_id = input()
-                for pet in my_pets:
-                    if del_id == str(pet['id']):
-                        print(f'{pet['id']}. Istrinamas: Augintinio vardas {pet['name']}. Rusis: {pet['species']}. Gimimo metai: {pet['birth_year']}')
-                        my_pets.remove(pet)
+    print('Ištrinti augintinį')
+    print("Įveskite augintinio id, kurį norite ištrinti")
+    del_id = input()
+    for pet in my_pets:
+        if del_id == str(pet['id']):
+            print(f'{pet['id']}. Ištrinamas: Augintinio vardas: {pet['name']}. Rūšis: {pet['species']}. Gimimo metai: {pet['birth_year']}')
+            my_pets.remove(pet)
