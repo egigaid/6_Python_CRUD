@@ -1,40 +1,17 @@
-from file_CRUD import *
-
-my_pets = load_pets()
-
-id_counter = 4
+from list_CRUD import *
 
 while True:
     print_info()
     ivestis = input()
-
     match ivestis:
         case "1":
-            print_pets(my_pets)
-
+            print_pets()
         case "2":
-            create_pet(my_pets, id_counter)
-
+            create_pet()
         case "3":
-            edit_pet(my_pets)
-
+            edit_pet()
         case "4":
-            delete_pet(my_pets)
-
+            delete_pet()
         case "5":
-            print('Iseiti is programos')
+            print("Iseiti is programos")
             break
-
-
-
-
-
-
-
-
-
-
-
-
-
-
