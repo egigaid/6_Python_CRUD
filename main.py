@@ -1,4 +1,4 @@
-from list_CRUD import *
+from db_CRUD import *
 
 while True:
     print_info()

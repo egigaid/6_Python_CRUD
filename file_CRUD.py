@@ -62,7 +62,7 @@ def edit_pet():
             pet['name'] = input()
             print("Įveskite augintinio rūšį")
             pet['species'] = input()
-            print('Įveskite augintinio gimimo metus')
+            print("Įveskite augintinio gimimo metus")
             pet['birth_year'] = input()
             found = True
             break

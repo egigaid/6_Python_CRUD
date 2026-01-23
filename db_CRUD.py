@@ -9,7 +9,7 @@ DB_CONFIG = {
     'user':'root',
     'password':"Kalendorius+789",
     'database':'augintiniu_registras'
-}
+            }
 
 headers = ['id','name','species','birth_year']
 def get_conn():
@@ -45,7 +45,6 @@ def print_pets():
     for pet in pets:
         print(f"{pet['id']}. Augintinio vardas: {pet['name']}. Rūšis: {pet['species']}. Gimimo metai: {pet['birth_year']}")
 
-
 def create_pet():
     print('Augintinio pridėjimas:')
     print("Įveskite augintinio vardą")
@@ -56,7 +55,7 @@ def create_pet():
     birth_year = input()
     conn = get_conn()
     cur = conn.cursor()
-    cur.execute(f"INSERT INTO augintiniai(name, species, birth_year) VALUES(%s,%s,%s)",
+    cur.execute("INSERT INTO augintiniai (name, species, birth_year) VALUES (%s, %s, %s)",
                 (name, species, birth_year))
     conn.commit()
     cur.close()
@@ -74,20 +73,23 @@ def edit_pet():
     row = cur.fetchone()
 
     if row:
-        print(f"Augintinio vardas: {row['name']} Rūšis:{row['species']}")
+        print(f"Augintinio vardas: {row['name']} Rūšis:{row['species']}, gimimo metai: {row['birth_year']}")
+        print("Įveskite augintinio vardą")
         name = input()
+        print("Įveskite augintinio rūšį")
         species = input()
+        print("Įveskite augintinio gimimo metus")
         birth_year = input()
-
+        cur = conn.cursor()
         cur.execute(
             "UPDATE augintiniai SET name = %s, species = %s, birth_year = %s WHERE id = %s",
             (name, species, birth_year, edit_id)
         )
         conn.commit()
+        cur.close()
+        conn.close()
     else:
         print("Augintinio su tokiu id nėra")
-    cur.close()
-    conn.close()
 
 def delete_pet():
     print("Ištrinti augintinį")
